@@ -3,147 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Укрась ёлку!</title>
+<title>Наша ёлка</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{
-  background:#190508;
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-}
-#stage{
-  position:relative;
-  width:100vw;
-  height:100vh;
-  overflow:hidden;
-  background:#26070b url('/fon.jpg') center center / contain no-repeat;
-}
-#count{
-  position:fixed;z-index:10;left:2.5vw;top:2.5vh;
-  padding:1.2vh 1.6vw;border-radius:14px;
-  color:#fff;background:rgba(48,5,11,.78);
-  border:1px solid rgba(255,220,150,.55);
-  box-shadow:0 4px 22px #0007;
-  font-size:clamp(34px,6vh,76px);font-weight:800;
-  line-height:.95;text-shadow:0 2px 8px #0009;
-  pointer-events:none;
-}
-#count small{display:block;margin-top:.5em;font-size:clamp(13px,2vh,23px);font-weight:700}
-#qr-panel{
-  position:fixed;z-index:20;right:2.4vw;bottom:2.4vh;
-  width:clamp(150px,19vh,220px);
-  padding:12px 12px 14px;
-  border-radius:16px;background:rgba(255,250,238,.97);
-  color:#6b1019;text-align:center;
-  box-shadow:0 5px 24px #0008;
-  border:2px solid #d5ad5c;
-}
-#qr-title{
-  margin:0 0 9px;
-  font-size:clamp(15px,2.4vh,25px);
-  line-height:1.05;font-weight:900;letter-spacing:.04em;
-  text-transform:uppercase;
-}
-#code{
-  width:100%;min-height:120px;
-  display:flex;align-items:center;justify-content:center;
-  background:#fff;border-radius:8px;padding:4px;
-}
-#code img,#code canvas{width:100%!important;height:auto!important;max-width:180px;aspect-ratio:1;display:block}
-#qr-hint{margin:8px 0 0;font-size:clamp(10px,1.45vh,15px);font-weight:700;color:#5a2525}
-.ball{
-  position:absolute;z-index:5;display:block;
-  width:clamp(38px,5.4vh,68px);height:clamp(38px,5.4vh,68px);
-  border-radius:50%;border:3px solid #f1cf75;
-  box-shadow:0 0 12px #ffd76a,0 3px 8px #0008,inset 0 0 5px #fff9;
-  object-fit:cover;transform:translate(-50%,-50%);
-  animation:drop 1.55s cubic-bezier(.22,.75,.32,1.18) both;
-  cursor:pointer;
-}
-@keyframes drop{
-  0%{opacity:0;transform:translate(-50%,-190%) scale(1.35) rotate(-18deg)}
-  75%{opacity:1;transform:translate(-50%,-42%) scale(.96) rotate(4deg)}
-  100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
-}
-@media(max-aspect-ratio:4/3){
-  #qr-panel{right:1vw;bottom:1vh}
-  #count{left:1vw;top:1vh}
-}
+body{background:#1d0406;color:#fff;font-family:Arial,sans-serif}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background-image:url('/fon.jpg');background-position:center center;background-repeat:no-repeat;background-size:cover}
+.ball{position:absolute;width:11vh;height:11vh;min-width:64px;min-height:64px;max-width:150px;max-height:150px;margin:-5.5vh 0 0 -5.5vh;border-radius:50%;border:.55vh solid #f3cf72;box-shadow:0 0 2.2vh #ffd76a,inset 0 0 1vh rgba(255,255,255,.3);object-fit:cover;background:#7b1420;animation:fall 1.8s cubic-bezier(.3,.7,.4,1.15);cursor:pointer}
+@keyframes fall{from{transform:translateY(-18vh) scale(.35) rotate(-25deg);opacity:0}to{transform:translateY(0) scale(1) rotate(0);opacity:1}}
+#count{position:fixed;left:2.5vw;top:2.5vh;z-index:5;padding:1.2vh 2vw;border-radius:2vh;background:rgba(20,5,5,.72);border:1px solid rgba(255,220,150,.6);font-size:7vh;font-weight:700;text-shadow:0 2px 8px #000}
+#count small{font-size:2.4vh;display:block;font-weight:500}
+#qr{position:fixed;right:2.5vw;bottom:2.5vh;z-index:5;width:min(22vw,260px);min-width:170px;padding:1.5vh 1vw;border-radius:2vh;background:rgba(255,250,240,.96);color:#4a1015;text-align:center;font-size:clamp(15px,2.1vh,25px);font-weight:800;box-shadow:0 0 2vh rgba(0,0,0,.4)}
+#code{display:flex;justify-content:center;margin-bottom:1vh}
+#code img,#code canvas{width:min(17vw,190px)!important;height:auto!important;max-width:100%}
+#qr .hint{font-size:clamp(11px,1.35vh,16px);font-weight:500;margin-top:.7vh}
+@media(max-aspect-ratio:4/5){#stage{background-size:auto 100%}#count{font-size:5vh}#qr{right:2vw;bottom:2vh;width:34vw;min-width:130px}#code img,#code canvas{width:28vw!important}.ball{width:9vh;height:9vh;margin:-4.5vh 0 0 -4.5vh}}
 </style>
 </head>
 <body>
 <div id="stage"></div>
-<div id="count">0<small>фотографий на ёлке</small></div>
-<div id="qr-panel">
-  <div id="qr-title">Укрась ёлку!</div>
-  <div id="code"></div>
-  <div id="qr-hint">Отсканируй QR-код<br>и добавь свою фотографию</div>
-</div>
+<div id="count">0<small>игрушек на ёлке</small></div>
+<div id="qr"><div id="code"></div>УКРАСЬ ЁЛКУ!<div class="hint">Отсканируй QR-код и добавь свою фотографию</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const stage=document.getElementById('stage');
-const count=document.getElementById('count');
-const code=document.getElementById('code');
 const balls=new Map();
-let qrMade=false;
-let nextIndex=0;
-
-/* Positions follow the visible fir silhouette in the 16:9 fon.jpg.
-   Points are kept away from the top star and the bottom presents. */
-function treePosition(k){
-  const y=18+((k*0.61803398875)%1)*67;
-  const halfWidth= Math.max(3, Math.min(34, (y-12)*0.43));
-  const offset=(((k*0.7548776662)%1)*2-1)*halfWidth;
-  return {x:50+offset,y};
+let made=false,index=0;
+function spot(k){
+  const y=17+((k*.61803398875)%1)*67;
+  const half=Math.max(4,(y-8)*.37);
+  const x=50+(((k*.754877666)%1)*2-1)*half;
+  return [x,y];
 }
-function plural(n){
-  const a=n%10,b=n%100;
-  if(a===1&&b!==11)return 'фотография на ёлке';
-  if(a>=2&&a<=4&&(b<12||b>14))return 'фотографии на ёлке';
-  return 'фотографий на ёлке';
-}
-async function refresh(){
+async function tick(){
   try{
-    const response=await fetch('/api/list',{cache:'no-store'});
-    if(!response.ok)throw new Error('list endpoint returned '+response.status);
+    const response=await fetch('/api/list');
     const data=await response.json();
-
-    if(!qrMade&&window.QRCode&&data.url){
-      code.innerHTML='';
-      new QRCode(code,{text:data.url.replace(/\/$/,'')+'/add',width:180,height:180});
-      qrMade=true;
+    if(!made&&window.QRCode&&data.url){
+      made=true;
+      new QRCode(document.getElementById('code'),{text:data.url+'/add',width:190,height:190});
     }
-
-    const names=Array.isArray(data.photos)?data.photos:[];
-    for(const [name,el] of balls){
-      if(!names.includes(name)){el.remove();balls.delete(name)}
+    for(const [file,element] of balls){
+      if(!data.photos.includes(file)){element.remove();balls.delete(file);}
     }
-    const fresh=names.filter(name=>!balls.has(name));
-    for(const name of fresh){
-      const el=new Image();
-      const p=treePosition(++nextIndex);
-      el.src='/p/'+encodeURIComponent(name);
-      el.className='ball';
-      el.alt='Фотография гостя';
-      el.style.left=p.x+'%';
-      el.style.top=p.y+'%';
-      el.title='Новая фотография';
-      el.addEventListener('click',()=>{
-        if(confirm('Удалить эту фотографию с ёлки?')){
-          fetch('/p/'+encodeURIComponent(name),{method:'DELETE'}).then(refresh);
-        }
-      });
-      stage.appendChild(el);
-      balls.set(name,el);
+    const file=data.photos.find(file=>!balls.has(file));
+    if(file){
+      const [x,y]=spot(++index);
+      const element=new Image();
+      element.src='/p/'+encodeURIComponent(file);
+      element.className='ball';
+      element.style.left=x+'%';element.style.top=y+'%';
+      element.alt='Фотография на ёлке';
+      element.title='Нажми, чтобы убрать фотографию';
+      element.onclick=()=>{if(confirm('Убрать это фото?'))fetch('/p/'+encodeURIComponent(file),{method:'DELETE'});};
+      stage.append(element);balls.set(file,element);
     }
-    count.innerHTML=names.length+'<small>'+plural(names.length)+'</small>';
-  }catch(err){
-    console.error('Ошибка обновления ёлки:',err);
-  }
-  setTimeout(refresh,1500);
+    const n=balls.size,a=n%10,b=n%100;
+    const word=(a===1&&b!==11)?'игрушка':(a>=2&&a<=4&&(b<12||b>14))?'игрушки':'игрушек';
+    document.getElementById('count').innerHTML=n+'<small>'+word+' на ёлке</small>';
+  }catch(error){console.error('Не удалось обновить ёлку:',error);}
+  setTimeout(tick,1500);
 }
-refresh();
+tick();
 </script>
 </body>
 </html>
