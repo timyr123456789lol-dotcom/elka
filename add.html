@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Повесь себя на ёлку</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#3b080c;color:#fff;font:20px sans-serif;text-align:center}
+canvas{width:70vw;max-width:320px;aspect-ratio:1;border-radius:50%;border:6px solid #e8c15a}
+label,button{background:#c8202c;color:#fff;border:0;border-radius:30px;padding:16px 32px;font:inherit}button:disabled{opacity:.4}</style>
+<h2>Повесь себя на ёлку 🎄</h2><canvas id="c" width="400" height="400"></canvas>
+<label>Сделать селфи<input id="f" type="file" accept="image/*" capture="user" hidden></label>
+<label>Загрузить из галереи<input id="g" type="file" accept="image/*" hidden></label>
+<button id="go" disabled>Отправить на ёлку</button><div id="msg">Фото появится на общем экране</div>
+<script>
+f.onchange=g.onchange=e=>{const img=new Image();img.onload=()=>{const s=Math.min(img.width,img.height);
+  c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,400,400);go.disabled=false;msg.textContent='Отличный кадр!'};
+  img.src=URL.createObjectURL(e.target.files[0])};
+go.onclick=()=>{go.disabled=true;c.toBlob(async b=>{
+  try{const r=await fetch('/api/add',{method:'POST',body:b});if(!r.ok)throw 0;msg.textContent='Готово! Смотри на ёлку ✨'}
+  catch(e){go.disabled=false;msg.textContent='Не получилось, попробуй ещё раз'}},'image/jpeg',.85)};
+</script>
